@@ -1,0 +1,25 @@
+name: HW1 - Hamming Code
+
+on:
+  push:
+    paths:
+      - 'hw1_hamming_code/**'
+      - '.github/workflows/hw1_test.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    defaults:
+      run:
+        working-directory: hw1_hamming_code
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile C++
+        run: g++ -shared -fPIC hamming.cpp -o hamming.so
+
+      - name: Run Python tests
+        run: python3 test.py
