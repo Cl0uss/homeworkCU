@@ -63,8 +63,15 @@ extern "C" uint8_t decode(uint8_t data)
     if (shift>0){
         shift-=1;
         data^=(1<<shift);
-        return data;
+
     }
-    return data;
+    uint8_t result = 0;
+
+    result|=((data>>2)&1)<<0;
+    result|=((data>>4)&1)<<1;
+    result|=((data>>5)&1)<<2;
+    result|=((data>>6)&1)<<3;
+
+    return result;
 
 }
