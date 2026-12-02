@@ -2,27 +2,43 @@
 #include <iostream>
 extern "C" uint8_t encode(uint8_t data)
 {
-    uint8_t num=0b0000000;
-    num=num|(data%2<<3);
-    data/=2;
-    num=num|(data%2<<5);
-    data/=2;
-    num=num|(data%2<<6);
-    data/=2;
-    num=num|(data%2<<7);
-    if (( ((num & (1<<3))>>3)+ ((num & (1<<5))>>5)+(((num&(1<<7)))>>7))%2==1){
-        num=num|(1<<0);
+    uint8_t num = 0;
+
+    num |= (data % 2) << 2;
+    data /= 2;
+
+    num |= (data % 2) << 4;
+    data /= 2;
+
+    num |= (data % 2) << 5;
+    data /= 2;
+
+    num |= (data % 2) << 6;
+
+
+    if ((((num >> 2) & 1) +
+         ((num >> 4) & 1) +
+         ((num >> 6) & 1)) % 2 == 1)
+    {
+        num |= (1 << 0);
     }
 
 
-      if ((((num & (1<<3))>>3)+ ((num & (1<<6))>>6)+((num&(1<<7))>>7))%2==1){
-        num=num|(1<<1);
+    if ((((num >> 2) & 1) +
+         ((num >> 5) & 1) +
+         ((num >> 6) & 1)) % 2 == 1)
+    {
+        num |= (1 << 1);
     }
 
-    if ((((num & (1<<5))>>5)+ ((num & (1<<6))>>6)+((num&(1<<7))>>7))%2==1){
-        num=num|(1<<3);
+
+    if ((((num >> 4) & 1) +
+         ((num >> 5) & 1) +
+         ((num >> 6) & 1)) % 2 == 1)
+    {
+        num |= (1 << 3);
     }
-    
+
     return num;
 }
 
