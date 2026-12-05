@@ -8,14 +8,8 @@ bool Paraty_at_position(uint8_t data, int position1, int position2, int position
     return counter % 2 == 0 ? 0 : 1;
 }
 extern "C" uint8_t encode(uint8_t data){
-    uint8_t encoded_data = 0;
-    encoded_data |= data & 0b1110;
-    encoded_data <<= 1;
-    encoded_data |= data & bit_mask;
-    encoded_data <<= 2;
-    encoded_data |= Paraty_at_position(encoded_data,6,4,2);
-    encoded_data |= Paraty_at_position(encoded_data,6,5,2) << 1;
-    encoded_data |= Paraty_at_position(encoded_data,6,5,4) << 3;
+    uint8_t encoded_data = ((data & 0b1110) << 3) | ((data & bit_mask) << 2);
+    encoded_data |= Paraty_at_position(encoded_data,6,4,2) | Paraty_at_position(encoded_data,6,5,2) << 1 | Paraty_at_position(encoded_data,6,5,4) << 3;
     return encoded_data;
 }
 extern "C" uint8_t decode(uint8_t data)
