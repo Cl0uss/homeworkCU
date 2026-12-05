@@ -49,8 +49,8 @@ extern "C" uint8_t encode(uint8_t data)
     
     printf("\n");
     
-    cout << format("{:b}\n", result);
-    return 0;
+    //cout << bitset<7>(result) << "\n";
+    return result;
 }
 
 extern "C" uint8_t decode(uint8_t data)
@@ -59,7 +59,3 @@ extern "C" uint8_t decode(uint8_t data)
     return 0;
 }
 
-
-int main(){
-   encode(11); 
-}
