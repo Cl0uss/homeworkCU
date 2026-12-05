@@ -32,7 +32,20 @@ extern "C" uint8_t encode(uint8_t data)
         result ^= (1 << 6);
     }
 
-
+    //now the Ps
+    
+    //P1 (pos1)
+    if((nums[0] + nums[1] + nums[3]) % 2 == 1){
+        result ^= 1;
+    }
+    //P2 (pos2)
+    if((nums[0] + nums[2] + nums[3]) % 2 == 1){
+        result ^= (1 << 1); 
+    }
+    //P3 (pos4)
+    if((nums[1] + nums[2] + nums[3]) % 2 == 1){
+        result ^= (1 << 3); 
+    }
     
     printf("\n");
     
@@ -44,4 +57,9 @@ extern "C" uint8_t decode(uint8_t data)
 {
     // TODO: Implement Hamming decoding
     return 0;
+}
+
+
+int main(){
+   encode(11); 
 }
