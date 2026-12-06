@@ -20,4 +20,3 @@ extern "C" uint8_t decode(uint8_t data)
 
     return ((data >> 2) & 1) | (((data >> 4) & 1) << 1) | (((data >> 5) & 1) << 2) | (((data >> 6) & 1) << 3);
 }
-```[cite: 1, 3, 4, 5, 6]
