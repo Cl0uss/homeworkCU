@@ -10,11 +10,11 @@ result |= ((data >> 1) & 1u) << 4;
 result |= ((data >> 2) & 1u) << 5; 
 result |= ((data >> 3) & 1u) << 6; 
 
-uint8_t p1= ((result>>2))  ^  ((result>>4))  ^ ((result>>6)) & 1u;
-uint8_t p2= ((result>>2))  ^  ((result>>5))  ^ ((result>>6)) & 1u;
-uint8_t p3= ((result>>4))  ^  ((result>>5))  ^ ((result>>6)) & 1u;
+uint8_t p1= ((result>>2)  ^  (result>>4)  ^ (result>>6)) & 1u;
+uint8_t p2= ((result>>2)  ^  (result>>5)  ^ (result>>6)) & 1u;
+uint8_t p3= ((result>>4)  ^  (result>>5)  ^ (result>>6)) & 1u;
 
-result |=p1;
+result |= p1;
 result |= p2<<1;
 result |= p3<<3;
 
