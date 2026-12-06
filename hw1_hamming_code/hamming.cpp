@@ -31,7 +31,7 @@ uint8_t p1= ((data>>0)  ^  (data>>2)  ^ (data>>4) ^  (data>>6))& 1u;
 
 uint8_t p2= ((data>>1)  ^  (data>>2)  ^ (data>>5) ^  (data>>6)) & 1u;
 uint8_t p3= ((data>>3)  ^  (data>>4)  ^ (data>>5) ^  (data>>6)) & 1u;
-unint8_t error = p1 + (p2 * 2) + (p3 * 4);
+uint8_t error = p1 + (p2 * 2) + (p3 * 4);
 if(error != 0){
     data ^= (1 << (error - 1));
 }
