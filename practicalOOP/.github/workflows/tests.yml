@@ -1,0 +1,15 @@
+name: Bank system tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build student program
+        run: g++ -std=c++17 -Wall -Wextra main.cpp bankaccount.cpp -o bank
+      - name: Build tests
+        run: g++ -std=c++17 -Wall -Wextra tests/test_bank.cpp bankaccount.cpp -o bank_tests
+      - name: Run tests
+        run: ./bank_tests
