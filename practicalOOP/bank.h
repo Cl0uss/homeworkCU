@@ -27,6 +27,7 @@ class BankAccount{
         
         bool deposit(int ammount);
         bool withdraw(int ammount);
+        bool trasnferTo(BankAccount &target,int ammount);
 };
 
 class SavingsAccount{

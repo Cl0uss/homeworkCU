@@ -58,3 +58,11 @@ bool BankAccount::withdraw(int ammount){
     this->balance-=ammount;
     return true;
 }
+
+bool BankAccount::trasnferTo(BankAccount& target,int ammount){
+    if (target.accountNumber==this->accountNumber || !this->canWithdraw(ammount) || !target.canRecive(ammount)) return false;
+    this->balance-=ammount;
+    target.balance+=ammount;
+    return true;
+
+}
