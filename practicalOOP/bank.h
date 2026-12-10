@@ -20,17 +20,21 @@ class BankAccount{
         int getAccountNumber();
         string getOwner();
         int getBalance();
-        bool isfrozen();
+        bool isFrozen();
         void freeze();
         void unfreeze();
-
+        void printInfo();
         
         bool deposit(int ammount);
         bool withdraw(int ammount);
-        bool trasnferTo(BankAccount &target,int ammount);
+        bool transferTo(BankAccount &target,int ammount);
 };
 
-class SavingsAccount{
+class SavingsAccount:public BankAccount{
+    int intrestRate;
 
-
+    public:
+    SavingsAccount(int number,string name);
+    int getInterestRate();
+    bool applyInterest();
 };
