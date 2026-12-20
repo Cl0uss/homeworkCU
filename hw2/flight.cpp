@@ -1,8 +1,8 @@
 #include "flight.h"
 
 Flight::Flight(string flightNumber, int capacity) {
-    this->flightnumber=flightNumber;
-    this->capacity=capacity;
+    this->flightNumber = flightNumber;
+    this->capacity = capacity;
     seats.resize(capacity, "");
 
 }
@@ -15,7 +15,6 @@ void Flight::bookSeat(int seatNumber, string passenger) {
     }
 
 if(passenger.empty()){
-failedBookings++;
 throw invalidpassengerException("Passenger name shouldnt be empty");
 }
 bool full=true;
@@ -47,12 +46,11 @@ if(!seats[seatNumber-1].empty()){
 
 void Flight::cancelBooking(int seatNumber, string passenger) {
 lock_guard<mutex> lock(bookingMutex);
-if seatNumber <1||seatNumber>capacity {
+if seatNumber < 1||seatNumber>capacity {
     failedBookings++;
     throw InvalidSeatException("Invalid seat number :<");}
 
 if (passenger.empty()){
-    failedBookings++;
     throw invalidpassengerException("Passenger name shouldnt be empty ");
 }
 
