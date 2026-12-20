@@ -5,7 +5,7 @@
 using namespace std;
 
 int main() {
-    // TODO: Create a flight, start threads, join them and print results.
+   
     Flight flight("FL099",100);
 
     thread t1(processBooking, ref(flight), 5, "Charlie");
