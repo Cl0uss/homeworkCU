@@ -4,7 +4,8 @@
 #include <mutex>
 Flight::Flight(string flightNumber, int capacity) {
     // TODO
-    : flightNumber(flightNumber), capacity(capacity), seats(capacity, "") {}
+    : flightNumber(flightNumber), capacity(capacity), seats(capacity, ""),
+    successfulBookings(0), failedBookings(0) {}
 }
 void Flight::bookSeat(int seatNumber, string passenger) {
     // TODO
@@ -31,7 +32,7 @@ void Flight::bookSeat(int seatNumber, string passenger) {
     
     seats[seatNumber - 1] = passenger;
     successfulBookings++;
-}
+
 }
 void Flight::cancelBooking(int seatNumber, string passenger) {
     // TODO
@@ -51,14 +52,13 @@ void Flight::cancelBooking(int seatNumber, string passenger) {
     }
     seats[seatNumber - 1].clear();
 }
-}
 int Flight::getAvailableSeats() { return -1; }
 int Flight::getBookedSeats() { return -1; }
 int Flight::getSuccessfulBookings() { return -1; }
 int Flight::getFailedBookings() { return -1; }
 bool processBooking(Flight& flight, int seatNumber, string passenger) {
     // TODO
-    try { flight.bookseat(seatNumber, passenger);
+    try { flight.bookSeat(seatNumber, passenger);
           return true;} 
         catch (const exception&) {
             
