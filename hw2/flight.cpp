@@ -15,6 +15,7 @@ void Flight::bookSeat(int seatNumber, string passenger) {
     }
 
 if(passenger.empty()){
+    failedBookings++;
 throw InvalidPassengerException("Passenger name shouldnt be empty");
 }
 bool full=true;
@@ -51,7 +52,6 @@ if (seatNumber < 1||seatNumber>capacity) {
 }
 
 if (passenger.empty()){
-    failedBookings++;
     throw InvalidPassengerException("Passenger name shouldnt be empty ");
 }
 
