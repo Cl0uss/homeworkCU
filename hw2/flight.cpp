@@ -52,10 +52,21 @@ void Flight::cancelBooking(int seatNumber, string passenger) {
     }
     seats[seatNumber - 1].clear();
 }
-int Flight::getAvailableSeats() { return -1; }
-int Flight::getBookedSeats() { return -1; }
-int Flight::getSuccessfulBookings() { return -1; }
-int Flight::getFailedBookings() { return -1; }
+int Flight::getAvailableSeats() {
+    lock_guard<mutex> lock(bookingMUtex);
+    return count(seats.begin(), seats.end(),"");
+}
+int Flight::getBookedSeats() {
+lock_guard<mutex> lock(bookingMutex);
+    return capacity - count(seats.begin(), seats.end(), "");}
+
+int Flight::getSuccessfulBookings() { lock_guard<mutex> lock(bookingMutex);
+    return successfulBookings;}
+
+int Flight::getFailedBookings() {lock_guard<mutex> lock(bookingMutex);
+    return failedBookings;
+}
+
 bool processBooking(Flight& flight, int seatNumber, string passenger) {
     // TODO
     try { flight.bookSeat(seatNumber, passenger);
