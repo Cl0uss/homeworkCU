@@ -15,7 +15,7 @@ void Flight::bookSeat(int seatNumber, string passenger) {
     }
 
 if(passenger.empty()){
-throw invalidpassengerException("Passenger name shouldnt be empty");
+throw InvalidPassengerException("Passenger name shouldnt be empty");
 }
 bool full=true;
 
@@ -46,12 +46,13 @@ if(!seats[seatNumber-1].empty()){
 
 void Flight::cancelBooking(int seatNumber, string passenger) {
 lock_guard<mutex> lock(bookingMutex);
-if seatNumber < 1||seatNumber>capacity {
+if (seatNumber < 1||seatNumber>capacity) {
     failedBookings++;
-    throw InvalidSeatException("Invalid seat number :<");}
+    throw InvalidSeatException("Invalid seat number :<");
+}
 
 if (passenger.empty()){
-    throw invalidpassengerException("Passenger name shouldnt be empty ");
+    throw InvalidPassengerException("Passenger name shouldnt be empty ");
 }
 
 if(seats[seatNumber-1].empty()){
@@ -59,7 +60,7 @@ if(seats[seatNumber-1].empty()){
 }
 
 if(seats[seatNumber-1]!=passenger){
-    throw unauthorizedCancellationException("Passenger doesnt owne this seat");
+    throw UnauthorizedCancellationException("Passenger doesnt owne this seat");
 }
 
 
