@@ -2,10 +2,10 @@
 #include "exceptions.h"
 #include <algorithm>
 #include <mutex>
-Flight::Flight(string flightNumber, int capacity) {
+Flight::Flight(string flightNumber, int capacity) 
     // TODO
     : flightNumber(flightNumber), capacity(capacity), seats(capacity, ""),
-    successfulBookings(0), failedBookings(0) {}
+    successfulBookings(0), failedBookings(0) {
 }
 void Flight::bookSeat(int seatNumber, string passenger) {
     // TODO
