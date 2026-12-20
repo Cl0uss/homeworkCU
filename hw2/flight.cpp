@@ -58,7 +58,7 @@ int Flight::getSuccessfulBookings() { return -1; }
 int Flight::getFailedBookings() { return -1; }
 bool processBooking(Flight& flight, int seatNumber, string passenger) {
     // TODO
-    try { flight.bookseat(seatnumber, passenger);
+    try { flight.bookseat(seatNumber, passenger);
           return true;} 
         catch (const exception&) {
             
