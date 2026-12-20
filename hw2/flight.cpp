@@ -7,7 +7,6 @@ Flight::Flight(string flightNumber, int capacity) {
 void Flight::bookSeat(int seatNumber, string passenger) {
     // TODO
     lock_guard<mutex> lock(bookingMutex);
-
     if (seatNumber < 1 || seatNumber > capacity) {
         failedBookings++;
         throw InvalidSeatException("Invalid seat number");}
