@@ -53,7 +53,7 @@ void Flight::cancelBooking(int seatNumber, string passenger) {
     seats[seatNumber - 1].clear();
 }
 int Flight::getAvailableSeats() {
-    lock_guard<mutex> lock(bookingMUtex);
+    lock_guard<mutex> lock(bookingMutex);
     return count(seats.begin(), seats.end(),"");
 }
 int Flight::getBookedSeats() {
