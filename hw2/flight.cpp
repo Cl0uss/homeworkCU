@@ -47,11 +47,11 @@ if(!seats[seatNumber-1].empty()){
 void Flight::cancelBooking(int seatNumber, string passenger) {
 lock_guard<mutex> lock(bookingMutex);
 if (seatNumber < 1||seatNumber>capacity) {
-    failedBookings++;
     throw InvalidSeatException("Invalid seat number :<");
 }
 
 if (passenger.empty()){
+    failedBookings++;
     throw InvalidPassengerException("Passenger name shouldnt be empty ");
 }
 
