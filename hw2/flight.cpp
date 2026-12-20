@@ -1,4 +1,5 @@
 #include "flight.h"
+#include <algorithm>
 
 Flight::Flight(string flightNumber, int capacity) {
     // TODO
@@ -10,7 +11,7 @@ void Flight::bookSeat(int seatNumber, string passenger) {
     // TODO
     lock_guard<mutex> lock(bookingMutex);
 
-    if (seatNumber<1) {
+    if (seatNumber < 1 || seatNumber > capacity) {
         this->failedBookings++;
         throw InvalidSeatException("invalid seat number");
     }
@@ -20,7 +21,7 @@ void Flight::bookSeat(int seatNumber, string passenger) {
         throw InvalidPassengerException("invalid passanger name");
     }
 
-    if (this->successfulBookings>=capacity){
+    if (std::count_if(seats.begin(), seats.end(), [](const string& passenger) { return !passenger.empty(); }) >= capacity){
         this->failedBookings++;
         throw FlightFullException("Flight is full");
     } 
@@ -37,7 +38,7 @@ void Flight::cancelBooking(int seatNumber, string passenger) {
 
         lock_guard<mutex> lock(bookingMutex);
 
-        if (seatNumber<1){
+        if (seatNumber < 1 || seatNumber > capacity){
             throw InvalidSeatException("invalid seat number");
         }
         if (passenger==""){
@@ -49,7 +50,7 @@ void Flight::cancelBooking(int seatNumber, string passenger) {
         }
 
         if (this->seats[seatNumber-1]!=passenger){
-            throw new UnauthorizedCancellationException("seat dosent belong to you");
+            throw UnauthorizedCancellationException("seat dosent belong to you");
         }
 
         this->seats[seatNumber-1]="";
@@ -58,11 +59,12 @@ void Flight::cancelBooking(int seatNumber, string passenger) {
 }
 int Flight::getAvailableSeats() {
     std::lock_guard<std::mutex> lock(bookingMutex);
-    return this->capacity-this->successfulBookings.load();
+    const int occupied = std::count_if(seats.begin(), seats.end(), [](const string& passenger) { return !passenger.empty(); });
+    return this->capacity - occupied;
  }
 int Flight::getBookedSeats() {
     std::lock_guard<std::mutex> lock(bookingMutex); 
-    return this->successfulBookings.load();
+    return std::count_if(seats.begin(), seats.end(), [](const string& passenger) { return !passenger.empty(); });
  }
 int Flight::getSuccessfulBookings() { return this->successfulBookings.load(); }
 int Flight::getFailedBookings() { return this->failedBookings.load(); }
