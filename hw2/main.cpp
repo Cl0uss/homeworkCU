@@ -6,11 +6,11 @@ using namespace std;
 
 int main() {
   
-Flight flight("ID000", 7);
+Flight flight("ID000", 100);
 
-thread t1(proccecessBooking, ref(flight),1, "Nikolozi");//random
-thread t2(proccecessBooking, ref(flight),2, "Luka"); //me
-thread t3(proccecessBooking, ref(flight),3, "Niko"); //prof
+thread t1(proccecessBooking, ref(flight),5, "Nikolozi");//random
+thread t2(proccecessBooking, ref(flight),5, "Luka"); //me
+thread t3(proccecessBooking, ref(flight),5, "Niko"); //prof
 
 t1.join();
 t2.join();
