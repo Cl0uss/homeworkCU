@@ -3,62 +3,67 @@
 Flight::Flight(string flightNumber, int capacity) {
     this->flightNumber = flightNumber;
     this->capacity = capacity;
-    this->seats = vector<string>(capacity);
+    this->seats = vector<string>(capacity, "");
 }
+
 void Flight::bookSeat(int seatNumber, string passenger) {
-    // TODO
     lock_guard<mutex> lock(bookingMutex);
-    if (seatNumber < 1 || seatNumber > capacity){
+
+    if (seatNumber < 1 || seatNumber > capacity) {
         ++failedBookings;
-        throw InvalidSeatException("Invalid seat numbber");
+        throw InvalidSeatException("Invalid seat number");
     }
-    if(passenger.empty()){
+    if (passenger.empty()) {
         ++failedBookings;
-        throw InvalidPassengerException("passenger name is empty");
+        throw InvalidPassengerException("Passenger name is empty");
     }
-    
+
     int bookedCount = 0;
-
-
-    if (bookedCount > capacity){
-        throw FlightFullException("cant book: full");
+    for (const auto& s : seats) {
+        if (!s.empty()) {
+            ++bookedCount;
+        }
+    }
+    if (bookedCount >= capacity) {
+        ++failedBookings;
+        throw FlightFullException("Flight is full");
     }
 
-    if (!seats[seatNumber-1].empty()){
-        throw SeatAlreadyBookedException("place alreasdy taken");
+    if (!seats[seatNumber - 1].empty()) {
+        ++failedBookings;
+        throw SeatAlreadyBookedException("Seat is already booked");
     }
 
     seats[seatNumber - 1] = passenger;
     ++successfulBookings;
-    ++bookedCount;
-
 }
+
 void Flight::cancelBooking(int seatNumber, string passenger) {
     lock_guard<mutex> lock(bookingMutex);
-    if (seatNumber < 1 || seatNumber > capacity){
-        throw InvalidSeatException("Invalid seat numbber");
-    }
-    if(!passenger.empty()){
-        
-        throw InvalidPassengerException("passenger name is empty");
-    }
 
-    if (seats[seatNumber-1].empty()){
-        throw SeatNotBookedException("place already empty");
+    if (seatNumber < 1 || seatNumber > capacity) {
+        throw InvalidSeatException("Invalid seat number");
     }
-
-    if(seats[seatNumber-1] != passenger){
-        throw UnauthorizedCancellationException("not authorized");
-
+    if (passenger.empty()) {
+        throw InvalidPassengerException("Passenger name is empty");
+    }
+    if (seats[seatNumber - 1].empty()) {
+        throw SeatNotBookedException("Seat is not booked");
+    }
+    if (seats[seatNumber - 1] != passenger) {
+        throw UnauthorizedCancellationException("Unauthorized cancellation");
     }
 
-    seats[seatNumber-1] = "";
+    seats[seatNumber - 1].clear();
 }
+
 int Flight::getAvailableSeats() {
     lock_guard<mutex> lock(bookingMutex);
     int available = 0;
     for (const auto& s : seats) {
-        if (s.empty()) ++available;
+        if (s.empty()) {
+            ++available;
+        }
     }
     return available;
 }
@@ -67,7 +72,9 @@ int Flight::getBookedSeats() {
     lock_guard<mutex> lock(bookingMutex);
     int booked = 0;
     for (const auto& s : seats) {
-        if (!s.empty()) ++booked;
+        if (!s.empty()) {
+            ++booked;
+        }
     }
     return booked;
 }
