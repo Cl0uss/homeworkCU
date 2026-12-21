@@ -1,9 +1,4 @@
-#include <iostream>
 
-// Follow the steps below to use this file
-
-// 1. In main file add the following include 
-// #include "NewFile1.cpp"
 #pragma once
 #include <string>
 #include <vector>
