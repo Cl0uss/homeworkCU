@@ -8,10 +8,6 @@ using namespace std;
 Flight a("1", 100);
 
 
-void removebro(int seat, string name){
-    a.cancelBooking(seat, name); //nobody asked me to add this but it's here justin case 
-}
-
 int main() {
     thread t1(processBooking, ref(a), 5, "giorgi");
     thread t2(processBooking, ref(a), 5, "david");
